@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Task Manager (Docker + Repository Pattern)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      form.inline {
+        display: inline;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+      .done {
+        text-decoration: line-through;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Task Management System</h1>
+    <form method="POST" action="/tasks">
+      <input
+        type="text"
+        name="title"
+        placeholder="New task title..."
+        required
+      />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td class="{{ 'done' if t.status == 'done' else '' }}">
+            {{ t.title }}
+          </td>
+          <td>{{ t.status }}</td>
+          <td>
+            <form
+              class="inline"
+              method="POST"
+              action="/tasks/{{ t.id }}/toggle"
+            >
+              <button type="submit">Toggle</button>
+            </form>
+            <form
+              class="inline"
+              method="POST"
+              action="/tasks/{{ t.id }}/delete"
+            >
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
